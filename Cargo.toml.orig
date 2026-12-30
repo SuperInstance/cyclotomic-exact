@@ -1,0 +1,18 @@
+[package]
+name = "cyclotomic-exact"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Exact arithmetic in cyclotomic fields Q(zeta_n): Phi_n reduction, conjugation, norm, interval-certified unit-distance decisions. Checked i128, no_std+alloc, zero deps, forbid(unsafe_code)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/cyclotomic-exact"
+homepage = "https://crates.io/crates/cyclotomic-exact"
+documentation = "https://docs.rs/cyclotomic-exact"
+readme = "README.md"
+keywords = ["cyclotomic", "exact-arithmetic", "unit-distance", "hadwiger-nelson", "no-std"]
+categories = ["mathematics", "no-std"]
+
+[dependencies]
+
+[profile.test]
+opt-level = 2
