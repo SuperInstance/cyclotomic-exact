@@ -88,10 +88,11 @@ assert!(f.unit_distance(&a, &b).unwrap().is_unit());
 
 - General-element division via extended gcd has a genuine i128 Bezout range
   limit: Bezout intermediates for degree-5+ divisors can exceed it (measured:
-  ~1/3 of random small-coefficient division samples come back typed
-  `Overflow`). The rational-divisor fast path covers the Hadwiger-Nelson
-  workflow (coordinates over sevenths) with zero overflow. A Bareiss/Gaussian
-  route is [design] for v0.2.
+  5,343 of 16,500 sampled divisions with coefficients in [-8, 8] come back
+  typed `Overflow` — 32.4%; see `tests/props.rs::division_round_trips`). The
+  rational-divisor fast path covers the Hadwiger-Nelson workflow (coordinates
+  over sevenths) with zero overflow. A Bareiss/Gaussian route is [design] for
+  v0.2.
 - The norm is the naive product of phi(n) conjugates: O(phi(n) * (m^2 + n*m)).
   Fine for the modest n of v0.1 (Q(zeta_21): phi = 12); resultant/determinant
   routes are [design] for v0.2.
@@ -124,3 +125,7 @@ assert!(f.unit_distance(&a, &b).unwrap().is_unit());
 - Gates: `cargo test`, `cargo test --release`, `cargo clippy --all-targets --
   -D warnings`, `cargo fmt --check`, `cargo +1.70.0 test` — all green at
   v0.1.0 (details in RESULTS.md).
+
+## Licence
+
+MIT OR Apache-2.0. The crate ships `LICENSE-MIT` and `LICENSE-APACHE`.

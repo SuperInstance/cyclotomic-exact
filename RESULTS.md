@@ -3,8 +3,12 @@
 Date: 2026-12-30. Lane: Hadwiger-Nelson program, first artifact of the order
 `cyclotomic-exact -> udg-verifier` (`.research-cache/clay-ns/qwen2/FAMILIES.md`
 section 1 + state-of-art table, fetched same day). Scope lived entirely under
-`breakthroughs/rnd/cyclotomic-exact/`; publish = false; no git remotes; no
-/tmp usage (the sympy venv lives in `tools/.venv`).
+`breakthroughs/rnd/cyclotomic-exact/`; the lane working tree had
+`publish = false` and no git remotes; no /tmp usage (the sympy venv lives
+in `tools/.venv`). The crate was subsequently root-gated and published as
+**0.1.0**, then **0.1.1**, on crates.io. This packaging patch is **0.1.2**:
+it ships `LICENSE-MIT` and `LICENSE-APACHE` and leaves the manifest
+license field `MIT OR Apache-2.0` unchanged. No behavior changed.
 
 ## Asked vs measured
 
@@ -30,7 +34,9 @@ cargo fmt --check             -> clean
 [dependencies]                -> empty (zero third-party deps)
 #![no_std] + extern crate alloc -> yes (feasible; tests use std via cfg(test))
 edition 2021, rust-version 1.70 -> set in Cargo.toml; verified above
-publish = false               -> set; no git remotes touched
+publish = false               -> set on the lane working tree; no git remotes touched
+published                     -> subsequently root-gated and published as 0.1.0 then 0.1.1 on crates.io
+0.1.2 packaging               -> LICENSE-MIT + LICENSE-APACHE shipped; license field unchanged; 29/29 tests
 ```
 
 ## Golden table — Phi_n, n = 1..30 (little-endian coefficients)
